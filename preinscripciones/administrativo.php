@@ -58,18 +58,18 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
     <main class="main-container directivos-mode">
 
         <!-- Barra superior con datos del directivo y botón para volver al campus -->
-        <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 1rem; padding: 0.65rem 1.1rem; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(212, 175, 55, 0.35);">
-            <a href="<?= e(URL_PANEL_CAMPUS) ?>" style="color: var(--color-gold); text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+        <div class="no-print top-campus-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 1rem; padding: 0.65rem 1.1rem; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(212, 175, 55, 0.35);">
+            <a href="<?= e(URL_PANEL_CAMPUS) ?>" class="top-campus-back" style="color: var(--color-gold); text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.35rem;">
                 <span class="material-symbols-outlined" style="font-size: 1.1rem;">arrow_back</span>
                 Volver al Campus Virtual
             </a>
             <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
                 <div class="lugar-tema"></div>
-                <span style="color: #fff; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span class="top-campus-user" style="color: #fff; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
                     <span class="material-symbols-outlined" style="font-size: 1.1rem; color: var(--color-gold);">admin_panel_settings</span>
-                    <?= e($nombreDirectivo) ?> · <span style="color: var(--color-gold);">Directivo/a</span>
+                    <?= e($nombreDirectivo) ?> · <span class="top-campus-role" style="color: var(--color-gold);">Directivo/a</span>
                 </span>
-                <a href="<?= e(URL_LOGOUT_CAMPUS) ?>" style="color: #ffcdd2; text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 8px; border: 1px solid rgba(239, 83, 80, 0.5); background: rgba(183, 28, 28, 0.25);">
+                <a href="<?= e(URL_LOGOUT_CAMPUS) ?>" class="top-campus-logout" style="color: #ffcdd2; text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 8px; border: 1px solid rgba(239, 83, 80, 0.5); background: rgba(183, 28, 28, 0.25);">
                     Cerrar sesión
                 </a>
             </div>
@@ -146,13 +146,13 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
                             </p>
 
                             <!-- Tarjeta de Estado en Tiempo Real -->
-                            <div id="configStatusCard" class="config-status-card" style="margin-bottom: 1.5rem; padding: 1.1rem 1.3rem; border-radius: 12px; background: rgba(76, 175, 80, 0.08); border: 1px solid rgba(76, 175, 80, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div id="configStatusCard" class="config-status-card" data-status="active" style="margin-bottom: 1.5rem; padding: 1.1rem 1.3rem; border-radius: 12px; background: rgba(76, 175, 80, 0.08); border: 1px solid rgba(76, 175, 80, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
                                 <div style="display: flex; align-items: center; gap: 0.85rem;">
                                     <span id="configStatusIcon" class="material-symbols-outlined" style="font-size: 2.2rem; color: #4caf50;">check_circle</span>
                                     <div>
-                                        <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted);">Estado del Sistema de Alumnos</div>
-                                        <div id="configStatusTitle" style="font-size: 1.1rem; font-weight: 700; color: #fff;">Preinscripciones Habilitadas</div>
-                                        <div id="configStatusDesc" style="font-size: 0.82rem; color: rgba(255,255,255,0.7);">Los alumnos pueden acceder normalmente al formulario y cargar materias adeudadas.</div>
+                                        <div class="config-status-label" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); font-weight: 700;">Estado del Sistema de Alumnos</div>
+                                        <div id="configStatusTitle" style="font-size: 1.1rem; font-weight: 700;">Preinscripciones Habilitadas</div>
+                                        <div id="configStatusDesc" style="font-size: 0.82rem;">Los alumnos pueden acceder normalmente al formulario y cargar materias adeudadas.</div>
                                     </div>
                                 </div>
                                 <span id="configStatusBadge" class="status-badge" style="background: rgba(76, 175, 80, 0.2); color: #4caf50; border: 1px solid rgba(76, 175, 80, 0.4); padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">Habilitado</span>
@@ -165,15 +165,15 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
                                         <span class="material-symbols-outlined">toggle_on</span>
                                         Habilitación General *
                                     </label>
-                                    <div style="display: flex; align-items: center; gap: 0.75rem; background: rgba(0,0,0,0.25); padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="config-toggle-box" style="display: flex; align-items: center; gap: 0.75rem; background: rgba(0,0,0,0.25); padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
                                         <input type="checkbox" id="configEnableToggle" checked style="width: 22px; height: 22px; accent-color: var(--color-gold); cursor: pointer;">
-                                        <label for="configEnableToggle" style="cursor: pointer; font-size: 0.92rem; font-weight: 600; color: #fff; margin: 0;">
+                                        <label for="configEnableToggle" class="config-toggle-label" style="cursor: pointer; font-size: 0.92rem; font-weight: 600; color: #fff; margin: 0;">
                                             Habilitar preinscripciones de alumnos
                                         </label>
                                     </div>
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
-                                    <div style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4; padding: 0.5rem 0.75rem; border-left: 3px solid var(--color-gold); background: rgba(212, 175, 55, 0.05); border-radius: 0 8px 8px 0;">
+                                    <div class="config-control-note" style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4; padding: 0.5rem 0.75rem; border-left: 3px solid var(--color-gold); background: rgba(212, 175, 55, 0.05); border-radius: 0 8px 8px 0;">
                                         <strong>Control escolar:</strong> Desmarcar esta casilla suspende inmediatamente el acceso de los alumnos sin borrar las fechas guardadas.
                                     </div>
                                 </div>
@@ -206,7 +206,7 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
                                 <input type="number" id="configImporteInscripcion" class="form-control" min="2500" max="30000" step="50" placeholder="3000" required>
                             </div>
 
-                            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <div class="config-save-row" style="display: flex; align-items: center; justify-content: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
                                 <button type="button" id="btnSaveConfigHabilitar" class="btn-ingresar" style="width: auto; min-width: 280px; padding: 0.85rem 2.2rem; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 18px rgba(212, 175, 55, 0.4); text-transform: uppercase;">
                                     <span class="material-symbols-outlined">save</span>
                                     Guardar Configuración
@@ -552,7 +552,7 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
 
                             <!-- Panel 2: Selección Múltiple (Marcar cuáles descargar) -->
                             <div id="panelModeSelected" class="export-mode-panel" style="display: none;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem; padding: 0.65rem 1rem; background: rgba(0,0,0,0.22); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                                <div class="mesas-select-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem; padding: 0.65rem 1rem; background: rgba(0,0,0,0.22); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
                                     <div style="display: flex; align-items: center; gap: 0.6rem;">
                                         <button type="button" id="btnSelectAllMesas" class="btn-secondary-auth" style="margin: 0; padding: 6px 14px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 4px;">
                                             <span class="material-symbols-outlined" style="font-size: 1.05rem;">select_all</span>
@@ -872,16 +872,16 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
 
                     <!-- SECCIÓN 6: ESTADÍSTICAS Y RENDIMIENTO -->
                     <div id="tabStats" class="dir-tab-content">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.8rem; background: rgba(0,0,0,0.22); padding: 0.85rem 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="stats-cycle-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.8rem; background: rgba(0,0,0,0.22); padding: 0.85rem 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
                             <div style="display: flex; align-items: center; gap: 0.65rem;">
-                                <span class="material-symbols-outlined" style="color: var(--color-gold); font-size: 1.6rem;">analytics</span>
+                                <span class="material-symbols-outlined stats-cycle-icon" style="color: var(--color-gold); font-size: 1.6rem;">analytics</span>
                                 <div>
-                                    <div style="font-weight: 700; color: #fff; font-size: 1rem;">Estadísticas del Ciclo Lectivo</div>
-                                    <div style="font-size: 0.78rem; color: var(--color-text-muted);">Las métricas se renuevan automáticamente en cada ciclo lectivo anual.</div>
+                                    <div class="stats-cycle-title" style="font-weight: 700; color: #fff; font-size: 1rem;">Estadísticas del Ciclo Lectivo</div>
+                                    <div class="stats-cycle-sub" style="font-size: 0.78rem; color: var(--color-text-muted);">Las métricas se renuevan automáticamente en cada ciclo lectivo anual.</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                <label for="statYearSelect" style="font-size: 0.86rem; color: var(--color-gold); font-weight: 700;">Año Lectivo:</label>
+                                <label for="statYearSelect" class="stats-cycle-label" style="font-size: 0.86rem; color: var(--color-gold); font-weight: 700;">Año Lectivo:</label>
                                 <select id="statYearSelect" class="form-select filter-item" style="width: auto; min-width: 140px; margin: 0; padding: 6px 14px; font-weight: 700; border-color: var(--color-gold);">
                                     <option value="2026" selected>2026 (Actual)</option>
                                     <option value="2027">2027</option>
@@ -959,7 +959,7 @@ $nombreDirectivo = $usuario['nombre'] !== '' ? $usuario['nombre'] : 'Directivo/a
                                 <span class="material-symbols-outlined">trending_up</span>
                                 Asignaturas más Solicitadas para Rendir
                             </div>
-                            <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-gold); margin-bottom: 0.6rem;">
+                            <div class="top-subjects-subtitle" style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-gold); margin-bottom: 0.6rem;">
                                 Top 3 Materias con más Alumnos Inscriptos
                             </div>
                             <div id="topSubjectsList" class="top-subjects-container"></div>

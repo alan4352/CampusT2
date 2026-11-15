@@ -22,13 +22,10 @@
         isPaid: false
     };
 
-    // Calcula las fechas mínima y máxima de nacimiento tomando la fecha real del dispositivo
-    // y el curso actual: alumnos regulares (1ro a 7mo) tienen como año mínimo (año actual - 19),
-    // o sea 2007 en 2026 (se calcula para que no quede desactualizado al cambiar el año),
-    // mientras que los egresados pueden ser mucho mayores (adultos sin límite superior estricto).
-    const EDAD_MAX_REGULAR = 19;
+    // Calcula las fechas mínima y máxima de nacimiento tomando como año más antiguo permitido el 2000.
+    const ANIO_MINIMO_NACIMIENTO = 2000;
     function anioMinimoRegular() {
-        return new Date().getFullYear() - EDAD_MAX_REGULAR;
+        return ANIO_MINIMO_NACIMIENTO;
     }
 
     function getBirthdateBounds(currentCourse) {
@@ -39,21 +36,19 @@
         const todayStr = `${currentYear}-${mm}-${dd}`;
 
         let minAge = 12;
-        let maxAge = 85;
-        let minBirthYear = 1940;
-        let minDateStr = '1940-01-01';
+        let maxAge = currentYear - ANIO_MINIMO_NACIMIENTO;
+        let minBirthYear = ANIO_MINIMO_NACIMIENTO;
+        let minDateStr = `${ANIO_MINIMO_NACIMIENTO}-01-01`;
 
         if (currentCourse === 'Egreso') {
             minAge = 16;
-            maxAge = 85; // Los egresados pueden ser mucho mayores
-            minBirthYear = 1940;
-            minDateStr = '1940-01-01';
+            minBirthYear = ANIO_MINIMO_NACIMIENTO;
+            minDateStr = `${ANIO_MINIMO_NACIMIENTO}-01-01`;
         } else if (currentCourse && COURSE_LEVEL_MAP[currentCourse]) {
             const level = COURSE_LEVEL_MAP[currentCourse]; // 2do = 2 ... 7mo = 7
             minAge = 10 + level;
-            // Para alumnos regulares (1ro a 7mo), el año mínimo reglamentario
-            minBirthYear = anioMinimoRegular();
-            minDateStr = `${minBirthYear}-01-01`;
+            minBirthYear = ANIO_MINIMO_NACIMIENTO;
+            minDateStr = `${ANIO_MINIMO_NACIMIENTO}-01-01`;
         }
 
         const maxBirthYear = currentYear - minAge;
@@ -84,7 +79,7 @@
         birthdateInput.max = bounds.maxDateStr;
     }
 
-    // Revisa que la fecha de nacimiento no sea futura y esté dentro de una edad real para el curso y año adeudado
+    // Revisa que la fecha de nacimiento no sea futura, que el año más antiguo sea 2000 y esté dentro de una edad acorde
     function validateStudentBirthdate(birthStr, currentCourse, owedYear, calendarYear) {
         if (!birthStr || birthStr.length !== 10) {
             return { valid: false, message: "La fecha de nacimiento es obligatoria." };
@@ -101,23 +96,21 @@
         const parts = birthStr.split('-');
         const birthYear = parseInt(parts[0], 10);
 
-        // Si es egresado, puede ser mucho mayor (desde 1940 en adelante), solo requiere al menos 16 años
+        if (isNaN(birthYear) || birthYear < ANIO_MINIMO_NACIMIENTO || birthStr < `${ANIO_MINIMO_NACIMIENTO}-01-01`) {
+            return {
+                valid: false,
+                message: `El año de nacimiento más antiguo permitido es el ${ANIO_MINIMO_NACIMIENTO}.`
+            };
+        }
+
         if (currentCourse === 'Egreso') {
-            if (isNaN(birthYear) || birthYear < 1940 || birthStr > bounds.maxDateStr) {
+            if (birthStr > bounds.maxDateStr) {
                 return {
                     valid: false,
                     message: `Un alumno egresado debe tener al menos ${bounds.minAge} años.`
                 };
             }
         } else {
-            // Para alumnos regulares de 1ro a 7mo año, el año mínimo se calcula según el año actual
-            const minRegular = anioMinimoRegular();
-            if (isNaN(birthYear) || birthYear < minRegular) {
-                return {
-                    valid: false,
-                    message: `Para alumnos regulares de 1ro a 7mo año, el año mínimo de nacimiento es ${minRegular}. Si eres egresado de promociones anteriores, selecciona 'Egresado' en Curso Actual.`
-                };
-            }
             if (birthStr > bounds.maxDateStr) {
                 const courseLabel = currentCourse ? `un alumno de ${currentCourse} AÑO` : 'un estudiante regular';
                 return {
@@ -182,6 +175,19 @@
                 if (!check.valid) {
                     highlightFieldError(this, "Ingrese una fecha válida para continuar");
                     showAlert(check.message, "danger");
+                } else if (state.addedSubjects.length > 0 && !state.isPaid) {
+                    syncActiveStudentEnrollment();
+                }
+            });
+        }
+
+        const emailInput = document.getElementById('studentEmail');
+        if (emailInput) {
+            emailInput.removeAttribute('readonly');
+            emailInput.removeAttribute('disabled');
+            emailInput.addEventListener('change', function() {
+                if (state.addedSubjects.length > 0 && !state.isPaid) {
+                    syncActiveStudentEnrollment();
                 }
             });
         }
@@ -1389,6 +1395,12 @@
                     if (specSelect._refreshCustomOptions) specSelect._refreshCustomOptions();
                 }
             }
+        }
+
+        const emailVal = studentRecord ? (studentRecord.studentEmail || studentRecord.student_email || '') : '';
+        const emailInput = document.getElementById('studentEmail');
+        if (emailInput && !emailInput.value.trim() && emailVal) {
+            emailInput.value = emailVal;
         }
 
         checkAndApplyPaymentLock();

@@ -60,6 +60,9 @@ if ($dniAlumno !== '') {
                     $inscripcionAbonada = true;
                 }
             }
+            if ($correoAlumno === '' && !empty($row['student_email'])) {
+                $correoAlumno = trim((string) $row['student_email']);
+            }
             $inscripcionExistente = $row;
         }
     } catch (Throwable $e) {
@@ -93,18 +96,18 @@ if ($dniAlumno !== '') {
     <main class="main-container">
 
         <!-- Barra superior con el nombre del alumno y botón para volver al campus o salir -->
-        <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 1rem; padding: 0.65rem 1.1rem; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(212, 175, 55, 0.35);">
-            <a href="<?= e(URL_PANEL_CAMPUS) ?>" style="color: var(--color-gold); text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+        <div class="no-print top-campus-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 1rem; padding: 0.65rem 1.1rem; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(212, 175, 55, 0.35);">
+            <a href="<?= e(URL_PANEL_CAMPUS) ?>" class="top-campus-back" style="color: var(--color-gold); text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.35rem;">
                 <span class="material-symbols-outlined" style="font-size: 1.1rem;">arrow_back</span>
                 Volver al Campus Virtual
             </a>
             <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
                 <div id="lugarTema" class="lugar-tema"></div>
-                <span style="color: #fff; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span class="top-campus-user" style="color: #fff; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
                     <span class="material-symbols-outlined" style="font-size: 1.1rem; color: var(--color-gold);">school</span>
-                    <?= e($nombreAlumno) ?> · <span style="color: var(--color-gold);">Alumno/a</span>
+                    <?= e($nombreAlumno) ?> · <span class="top-campus-role" style="color: var(--color-gold);">Alumno/a</span>
                 </span>
-                <a href="<?= e(URL_LOGOUT_CAMPUS) ?>" style="color: #ffcdd2; text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 8px; border: 1px solid rgba(239, 83, 80, 0.5); background: rgba(183, 28, 28, 0.25);">
+                <a href="<?= e(URL_LOGOUT_CAMPUS) ?>" class="top-campus-logout" style="color: #ffcdd2; text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 8px; border: 1px solid rgba(239, 83, 80, 0.5); background: rgba(183, 28, 28, 0.25);">
                     Cerrar sesión
                 </a>
             </div>
@@ -199,7 +202,7 @@ if ($dniAlumno !== '') {
                                 <span class="material-symbols-outlined">cake</span>
                                 Fecha de Nacimiento *
                             </label>
-                            <input type="date" id="studentBirthdate" class="form-control" min="1940-01-01" max="<?= e(date('Y-m-d', strtotime('-11 years'))) ?>" value="2005-04-15" required>
+                            <input type="date" id="studentBirthdate" class="form-control" min="2000-01-01" max="<?= e(date('Y-m-d', strtotime('-11 years'))) ?>" value="2011-01-01" required>
                         </div>
                     </div>
 
@@ -208,7 +211,7 @@ if ($dniAlumno !== '') {
                             <span class="material-symbols-outlined">mail</span>
                             Correo Electrónico (Mail) *
                         </label>
-                        <input type="email" id="studentEmail" class="form-control" placeholder="Ej. alumno@correo.com" value="<?= e($correoAlumno) ?>" readonly required autocomplete="off">
+                        <input type="email" id="studentEmail" class="form-control" placeholder="Ej. alumno@correo.com" value="<?= e($correoAlumno) ?>" required autocomplete="email">
                     </div>
                 </div>
 

@@ -1017,6 +1017,7 @@
         };
 
         if (!isEnabled) {
+            card.setAttribute('data-status', 'disabled');
             card.style.background = 'rgba(229, 57, 53, 0.08)';
             card.style.borderColor = 'rgba(229, 57, 53, 0.35)';
             icon.style.color = '#ef5350';
@@ -1028,6 +1029,7 @@
             badge.style.borderColor = 'rgba(229, 57, 53, 0.4)';
             badge.textContent = 'Deshabilitado';
         } else if (start && today < start) {
+            card.setAttribute('data-status', 'scheduled');
             card.style.background = 'rgba(255, 183, 77, 0.08)';
             card.style.borderColor = 'rgba(255, 183, 77, 0.35)';
             icon.style.color = '#ffb74d';
@@ -1039,6 +1041,7 @@
             badge.style.borderColor = 'rgba(255, 183, 77, 0.4)';
             badge.textContent = 'Próximamente';
         } else if (end && today > end) {
+            card.setAttribute('data-status', 'expired');
             card.style.background = 'rgba(229, 57, 53, 0.08)';
             card.style.borderColor = 'rgba(229, 57, 53, 0.35)';
             icon.style.color = '#ef5350';
@@ -1050,6 +1053,7 @@
             badge.style.borderColor = 'rgba(229, 57, 53, 0.4)';
             badge.textContent = 'Vencido';
         } else {
+            card.setAttribute('data-status', 'active');
             card.style.background = 'rgba(76, 175, 80, 0.08)';
             card.style.borderColor = 'rgba(76, 175, 80, 0.35)';
             icon.style.color = '#4caf50';
@@ -1586,7 +1590,7 @@
 
         if (filteredEntries.length === 0) {
             resultsContainer.innerHTML = `
-                <div style="padding: 0.75rem; text-align: center; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
+                <div style="padding: 0.75rem; text-align: center; color: var(--color-text-muted); font-size: 0.85rem;">
                     No se encontraron materias que coincidan con la búsqueda.
                 </div>
             `;
@@ -1666,7 +1670,7 @@
             famBlock.innerHTML = `
                 <div class="mesa-subject-group-title" style="display: flex; justify-content: space-between; align-items: center;">
                     <span><span class="material-symbols-outlined" style="font-size: 0.95rem; vertical-align: middle;">hub</span> Familia: ${esc(fam)}</span>
-                    <span style="font-size: 0.75rem; color: var(--color-gold);">Total: ${totalFamCount} alumno(s)</span>
+                    <span class="fam-total-count" style="font-size: 0.75rem; color: var(--color-gold);">Total: ${totalFamCount} alumno(s)</span>
                 </div>
             `;
 
@@ -1760,7 +1764,7 @@
 
             if (subjects.length === 0) {
                 picker.innerHTML = `
-                    <div class="picker-placeholder" style="color: #fca5a5;">
+                    <div class="picker-placeholder picker-placeholder-warn" style="color: #fca5a5;">
                         <span class="material-symbols-outlined" style="font-size: 1.3rem;">info</span>
                         No hay materias con alumnos inscriptos en ${esc(getCourseLabel(singleCourse))} para el turno seleccionado.
                     </div>
@@ -1883,7 +1887,7 @@
 
             if (directCommonSubjects.length === 0 && familyKeys.length === 0) {
                 picker.innerHTML = `
-                    <div class="picker-placeholder" style="color: #fca5a5;">
+                    <div class="picker-placeholder picker-placeholder-warn" style="color: #fca5a5;">
                         <span class="material-symbols-outlined" style="font-size: 1.3rem;">warning</span>
                         Los cursos seleccionados (${esc(selectedMesaCourses.map(c => getCourseLabel(c)).join(', '))}) no comparten materias en común ni familias de materias.<br>
                         Por favor selecciona cursos que compartan contenidos curriculares.
@@ -2489,7 +2493,7 @@
         tbody.innerHTML = '';
 
         if (mesas.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #888; padding: 1.5rem;">No hay mesas de examen creadas.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--color-text-muted); padding: 1.5rem;">No hay mesas de examen creadas.</td></tr>';
             return;
         }
 
@@ -2562,7 +2566,7 @@
         tbody.innerHTML = '';
 
         if (records.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #888; padding: 1.5rem;">No se encontraron registros con los filtros seleccionados.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 1.5rem;">No se encontraron registros con los filtros seleccionados.</td></tr>';
             return;
         }
 
@@ -2636,7 +2640,7 @@
         container.innerHTML = '';
 
         if (mesas.length === 0) {
-            container.innerHTML = '<div style="color: rgba(255,255,255,0.6); padding: 1rem; text-align: center;">No hay mesas de examen programadas en el sistema.</div>';
+            container.innerHTML = '<div style="color: var(--color-text-muted); padding: 1rem; text-align: center;">No hay mesas de examen programadas en el sistema.</div>';
             updateSelectedMesasCount();
             return;
         }
@@ -3252,7 +3256,7 @@
         tbody.innerHTML = '';
 
         if (records.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #888; padding: 2rem;">No se encontraron alumnos con este estado de calificación.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">No se encontraron alumnos con este estado de calificación.</td></tr>';
             return;
         }
 
@@ -3266,7 +3270,7 @@
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><strong>${esc(r.studentName)}</strong><br><small style="color:#aaa;">DNI: ${esc(r.studentDni)}</small></td>
+                <td><strong>${esc(r.studentName)}</strong><br><small class="text-dni-sub">DNI: ${esc(r.studentDni)}</small></td>
                 <td><strong>${esc(r.owedYear)}</strong></td>
                 <td>${esc(r.subjectName)}</td>
                 <td>${esc(r.examTurn)}</td>
